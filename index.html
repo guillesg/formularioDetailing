@@ -1,102 +1,148 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚗</text></svg>">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Formulario Detailing Pro</title>
+
 <style>
-  body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: #2e2e2e;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    margin: 0;
-    color: #f5f5f5;
-  }
 
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #1f1f1f, #2e2e2e);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+  color: #f5f5f5;
+}
+
+form {
+  background: #3c3c3c;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  width: 100%;
+  max-width: 420px;
+  transition: 0.3s;
+}
+
+form:hover {
+  transform: translateY(-3px);
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #25D366;
+  font-weight: bold;
+  font-size: 22px;
+}
+
+label {
+  display: block;
+  margin: 12px 0 6px;
+  font-size: 14px;
+}
+
+input[type="text"],
+input[type="tel"],
+select,
+textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #555;
+  background: #2a2a2a;
+  color: #f5f5f5;
+  outline: none;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #25D366;
+  box-shadow: 0 0 8px rgba(37,211,102,0.4);
+}
+
+textarea {
+  resize: none;
+  min-height: 80px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #aaa;
+}
+
+.extras {
+  margin: 20px 0;
+  background: #2a2a2a;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.extras label {
+  display: block;
+  margin: 8px 0;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.extras input[type="checkbox"],
+.extras input[type="radio"] {
+  margin-right: 8px;
+  accent-color: #25D366;
+}
+
+button {
+  margin-top: 20px;
+  width: 100%;
+  padding: 14px;
+  border: none;
+  background: #25D366;
+  color: white;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #1ebe57;
+  transform: scale(1.03);
+}
+
+p {
+  margin: 12px 0 5px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+/* Responsive extra pequeño */
+@media (max-width: 400px) {
   form {
-    background: #3c3c3c;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
-    width: 380px;
+    padding: 20px;
   }
+}
 
-  h2 {
-    text-align: center;
-    margin-bottom: 20px;
-    color: #25D366;
-    font-weight: bold;
-  }
-
-  label {
-    display: block;
-    margin: 10px 0 5px;
-  }
-
-  input[type="text"],
-  input[type="tel"],
-  select {
-    width: 100%;
-    padding: 10px;
-    border-radius: 6px;
-    border: 1px solid #555;
-    background: #2e2e2e;
-    color: #f5f5f5;
-    outline: none;
-  }
-
-  input[type="text"]::placeholder,
-  input[type="tel"]::placeholder {
-    color: #aaa;
-  }
-
-  .extras {
-    margin: 15px 0;
-  }
-
-  .extras label {
-    display: block;
-    margin: 6px 0;
-    cursor: pointer;
-  }
-
-  .extras input[type="checkbox"],
-  .extras input[type="radio"] {
-    margin-right: 8px;
-    accent-color: #25D366;
-  }
-
-  button {
-    margin-top: 20px;
-    width: 100%;
-    padding: 12px;
-    border: none;
-    background: #25D366;
-    color: white;
-    font-weight: bold;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 16px;
-    transition: 0.3s;
-  }
-
-  button:hover {
-    background: #1ebe57;
-  }
-
-  p {
-    margin: 10px 0 5px;
-    font-weight: bold;
-  }
 </style>
 </head>
+
 <body>
 
 <form id="detailingForm">
-  <h2>Reserva Detailing</h2>
+  <h2>Reserva Detailing 🚗</h2>
   
   <label>Nombre y Apellido</label>
   <input type="text" id="nombre" placeholder="Ej: Juan Pérez" required>
@@ -119,12 +165,16 @@
     
     <p>Extras:</p>
     <label><input type="checkbox" id="cera"> Cera</label>
-    <label><input type="checkbox" id="manchasSillon"> Manchas sillones</label>
+    <label><input type="checkbox" id="manchasSillon"> Manchas duras sillones</label>
     <label><input type="checkbox" id="polimeroFaros"> Polímero faros</label>
     <label><input type="checkbox" id="pelosPerro"> Pelo de perro</label>
     <label><input type="checkbox" id="llantasCoating"> Llantas + Coating</label>
-    <label><input type="checkbox" id="quitarLlantasFrenos"> Quitar llantas + limpieza profunda + frenos + descontaminante férrico</label>
+    <label><input type="checkbox" id="quitarLlantasFrenos"> Limpieza profunda de llantas y frenos</label>
   </div>
+
+  <!-- NUEVA CAJITA PERSONALIZADA -->
+  <label>¿Quieres añadir algo más?</label>
+  <textarea id="comentarios" placeholder="Ej: Tengo manchas difíciles en el techo..."></textarea>
   
   <button type="submit">Enviar WhatsApp</button>
 </form>
@@ -133,20 +183,18 @@
 document.getElementById('detailingForm').addEventListener('submit', function(e){
   e.preventDefault();
   
-  // Datos del cliente
   const nombre = document.getElementById('nombre').value.trim();
   const telefono = document.getElementById('telefono').value.trim();
   const tipoCoche = document.getElementById('tipoCoche').value;
+  const comentarios = document.getElementById('comentarios').value.trim();
   
   if(!nombre || !telefono || !tipoCoche){
     alert("Por favor completa todos los campos obligatorios.");
     return;
   }
   
-  // Limpieza integral o sin sillones
   const limpieza = document.querySelector('input[name="limpieza"]:checked').value;
   
-  // Extras seleccionados
   const extras = {
     cera: document.getElementById('cera').checked,
     manchasSillon: document.getElementById('manchasSillon').checked,
@@ -156,8 +204,7 @@ document.getElementById('detailingForm').addEventListener('submit', function(e){
     quitarLlantasFrenos: document.getElementById('quitarLlantasFrenos').checked
   };
   
-  // Construir mensaje WhatsApp SIN mostrar precios
-  let mensaje = `Nuevo cliente Detailing:\n`;
+  let mensaje = `🚗 Nuevo cliente Detailing:\n\n`;
   mensaje += `Nombre: ${nombre}\n`;
   mensaje += `Teléfono: ${telefono}\n`;
   mensaje += `Tipo de coche: ${tipoCoche}\n\n`;
@@ -170,10 +217,13 @@ document.getElementById('detailingForm').addEventListener('submit', function(e){
       mensaje += `- ${label}\n`;
     }
   }
+
+  if(comentarios){
+    mensaje += `\nNotas adicionales:\n${comentarios}\n`;
+  }
   
-  // Codificar mensaje correctamente
   const mensajeURL = encodeURIComponent(mensaje);
-  const numeroWhatsApp = "34674845135"; // cambia al tuyo
+  const numeroWhatsApp = "34674845135";
   window.open(`https://wa.me/${numeroWhatsApp}?text=${mensajeURL}`, "_blank");
 });
 </script>
