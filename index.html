@@ -4,7 +4,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚗</text></svg>">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Formulario Vulkan Detailing</title>
+<title>Formulario Vulkan Detailing PRO - Tiempo Total</title>
 
 <style>
 * { box-sizing: border-box; }
@@ -89,6 +89,13 @@ input::placeholder, textarea::placeholder { color: #aaa; }
   accent-color: #4fc3f7; /* azul hielo */
 }
 
+#tiempoTotal {
+  font-weight: bold;
+  margin-top: 10px;
+  color: #4fc3f7;
+  font-size: 14px;
+}
+
 button {
   margin-top: 20px;
   width: 100%;
@@ -135,16 +142,18 @@ p { margin: 12px 0 5px; font-weight: bold; font-size: 14px; }
   
   <div class="extras">
     <p>Selecciona tu Pack Vulkan:</p>
-    <label><input type="radio" name="pack" value="basico" checked> Pack Básico Vulkan</label>
-    <label><input type="radio" name="pack" value="premium"> Pack Premium Vulkan</label>
+    <label><input type="radio" name="pack" value="basico" checked> Pack Básico Vulkan <span style="font-size:12px;color:#aaa;">(~3h)</span></label>
+    <label><input type="radio" name="pack" value="premium"> Pack Premium Vulkan <span style="font-size:12px;color:#aaa;">(~4-5h)</span></label>
     
     <p>Complementos opcionales:</p>
-    <label><input type="checkbox" id="polimeroFaros"> Polímero de Faros para ITV</label>
-    <label><input type="checkbox" id="llantasFrenos"> Pack quitar Llantas + Frenos + Descontaminante férrico</label>
-    <label><input type="checkbox" id="coatingLlantas"> Coating Llantas</label>
-    <label><input type="checkbox" id="peloDificil"> Pelo difícil</label>
-    <label><input type="checkbox" id="ceraExtra"> Cera extra</label>
-    <label><input type="checkbox" id="manchasExtremas"> Manchas extremas</label>
+    <label><input type="checkbox" id="polimeroFaros"> Polímero de Faros para ITV <span style="font-size:12px;color:#aaa;">(~1h)</span></label>
+    <label><input type="checkbox" id="llantasFrenos"> Pack Llantas + Frenos + Descontaminante Férrico <span style="font-size:12px;color:#aaa;">(~1h)</span></label>
+    <label><input type="checkbox" id="coatingLlantas"> Limpieza + Coating Llantas <span style="font-size:12px;color:#aaa;">(~0.5h)</span></label>
+    <label><input type="checkbox" id="peloDificil"> Pelo difícil <span style="font-size:12px;color:#aaa;">(~0.5h)</span></label>
+    <label><input type="checkbox" id="ceraExtra"> Cera extra <span style="font-size:12px;color:#aaa;">(~0.5h)</span></label>
+    <label><input type="checkbox" id="manchasExtremas"> Manchas extremas <span style="font-size:12px;color:#aaa;">(~1h)</span></label>
+    
+    <div id="tiempoTotal">Tiempo total aproximado: ~3h</div>
   </div>
 
   <label>¿Quieres añadir algo más?</label>
@@ -154,6 +163,36 @@ p { margin: 12px 0 5px; font-weight: bold; font-size: 14px; }
 </form>
 
 <script>
+const tiempoMap = {
+  basico: 3,
+  premium: 4.5,
+  polimeroFaros: 1,
+  llantasFrenos: 1,
+  coatingLlantas: 0.5,
+  peloDificil: 0.5,
+  ceraExtra: 0.5,
+  manchasExtremas: 1
+};
+
+const updateTiempoTotal = () => {
+  let total = 0;
+  const pack = document.querySelector('input[name="pack"]:checked').value;
+  total += tiempoMap[pack];
+
+  const extras = ['polimeroFaros','llantasFrenos','coatingLlantas','peloDificil','ceraExtra','manchasExtremas'];
+  extras.forEach(id => {
+    if(document.getElementById(id).checked) total += tiempoMap[id];
+  });
+
+  document.getElementById('tiempoTotal').innerText = `Tiempo total aproximado: ~${total}h`;
+};
+
+// actualizar tiempo cada vez que cambie pack o extras
+document.querySelectorAll('input[name="pack"]').forEach(r => r.addEventListener('change', updateTiempoTotal));
+['polimeroFaros','llantasFrenos','coatingLlantas','peloDificil','ceraExtra','manchasExtremas'].forEach(id => {
+  document.getElementById(id).addEventListener('change', updateTiempoTotal);
+});
+
 document.getElementById('detailingForm').addEventListener('submit', function(e){
   e.preventDefault();
   
@@ -182,17 +221,17 @@ document.getElementById('detailingForm').addEventListener('submit', function(e){
   mensaje += `Nombre: ${nombre}\n`;
   mensaje += `Teléfono: ${telefono}\n`;
   mensaje += `Tipo de coche: ${tipoCoche}\n\n`;
-  mensaje += `Pack seleccionado: ${pack === 'basico' ? 'Pack Básico Vulkan' : 'Pack Premium Vulkan'}\n`;
+  mensaje += `Pack seleccionado: ${pack === 'basico' ? 'Pack Básico Vulkan (~3h)' : 'Pack Premium Vulkan (~4-5h)'}\n`;
 
   for(const key in extras){
     if(extras[key]){
       let labelMap = {
-        polimeroFaros: "Polímero de Faros",
-        llantasFrenos: "Pack Llantas + Frenos",
-        coatingLlantas: "Coating Llantas",
-        peloDificil: "Pelo difícil",
-        ceraExtra: "Cera extra",
-        manchasExtremas: "Manchas extremas"
+        polimeroFaros: "Polímero de Faros (~1h)",
+        llantasFrenos: "Pack Llantas + Frenos (~1h)",
+        coatingLlantas: "Coating Llantas (~0.5h)",
+        peloDificil: "Pelo difícil (~0.5h)",
+        ceraExtra: "Cera extra (~0.5h)",
+        manchasExtremas: "Manchas extremas (~1h)"
       };
       mensaje += `- ${labelMap[key]}\n`;
     }
@@ -201,11 +240,14 @@ document.getElementById('detailingForm').addEventListener('submit', function(e){
   if(comentarios){
     mensaje += `\nNotas adicionales:\n${comentarios}\n`;
   }
-  
+
   const mensajeURL = encodeURIComponent(mensaje);
   const numeroWhatsApp = "34674845135"; // Cambia por tu número
   window.open(`https://wa.me/${numeroWhatsApp}?text=${mensajeURL}`, "_blank");
 });
+
+// inicializar tiempo al cargar
+updateTiempoTotal();
 </script>
 
 </body>
