@@ -4,13 +4,10 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚗</text></svg>">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Formulario Detailing Pro</title>
+<title>Formulario Vulkan Detailing</title>
 
 <style>
-
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -34,23 +31,17 @@ form {
   transition: 0.3s;
 }
 
-form:hover {
-  transform: translateY(-3px);
-}
+form:hover { transform: translateY(-3px); }
 
 h2 {
   text-align: center;
   margin-bottom: 25px;
-  color: #25D366;
+  color: #4fc3f7; /* azul hielo */
   font-weight: bold;
   font-size: 22px;
 }
 
-label {
-  display: block;
-  margin: 12px 0 6px;
-  font-size: 14px;
-}
+label { display: block; margin: 12px 0 6px; font-size: 14px; }
 
 input[type="text"],
 input[type="tel"],
@@ -70,19 +61,13 @@ textarea {
 input:focus,
 select:focus,
 textarea:focus {
-  border-color: #25D366;
-  box-shadow: 0 0 8px rgba(37,211,102,0.4);
+  border-color: #4fc3f7; /* azul hielo */
+  box-shadow: 0 0 8px rgba(79,195,247,0.4);
 }
 
-textarea {
-  resize: none;
-  min-height: 80px;
-}
+textarea { resize: none; min-height: 80px; }
 
-input::placeholder,
-textarea::placeholder {
-  color: #aaa;
-}
+input::placeholder, textarea::placeholder { color: #aaa; }
 
 .extras {
   margin: 20px 0;
@@ -101,7 +86,7 @@ textarea::placeholder {
 .extras input[type="checkbox"],
 .extras input[type="radio"] {
   margin-right: 8px;
-  accent-color: #25D366;
+  accent-color: #4fc3f7; /* azul hielo */
 }
 
 button {
@@ -109,7 +94,7 @@ button {
   width: 100%;
   padding: 14px;
   border: none;
-  background: #25D366;
+  background: #4fc3f7; /* azul hielo */
   color: white;
   font-weight: bold;
   border-radius: 8px;
@@ -119,30 +104,20 @@ button {
 }
 
 button:hover {
-  background: #1ebe57;
+  background: #29b6f6; /* azul hielo más intenso */
   transform: scale(1.03);
 }
 
-p {
-  margin: 12px 0 5px;
-  font-weight: bold;
-  font-size: 14px;
-}
+p { margin: 12px 0 5px; font-weight: bold; font-size: 14px; }
 
-/* Responsive extra pequeño */
-@media (max-width: 400px) {
-  form {
-    padding: 20px;
-  }
-}
-
+@media (max-width: 400px) { form { padding: 20px; } }
 </style>
 </head>
 
 <body>
 
 <form id="detailingForm">
-  <h2>Reserva Detailing 🚗</h2>
+  <h2>Reserva Vulkan Detailing 🚗</h2>
   
   <label>Nombre y Apellido</label>
   <input type="text" id="nombre" placeholder="Ej: Juan Pérez" required>
@@ -159,20 +134,19 @@ p {
   </select>
   
   <div class="extras">
-    <p>Selecciona limpieza:</p>
-    <label><input type="radio" name="limpieza" value="integral" checked> Limpieza Integral</label>
-    <label><input type="radio" name="limpieza" value="quitarSillon"> Limpieza Integral sin sillones</label>
+    <p>Selecciona tu Pack Vulkan:</p>
+    <label><input type="radio" name="pack" value="basico" checked> Pack Básico Vulkan</label>
+    <label><input type="radio" name="pack" value="premium"> Pack Premium Vulkan</label>
     
-    <p>Extras:</p>
-    <label><input type="checkbox" id="cera"> Cera</label>
-    <label><input type="checkbox" id="manchasSillon"> Manchas duras sillones</label>
-    <label><input type="checkbox" id="polimeroFaros"> Polímero faros</label>
-    <label><input type="checkbox" id="pelosPerro"> Pelo de perro</label>
-    <label><input type="checkbox" id="llantasCoating"> Llantas + Coating</label>
-    <label><input type="checkbox" id="quitarLlantasFrenos"> Limpieza profunda de llantas y frenos</label>
+    <p>Complementos opcionales:</p>
+    <label><input type="checkbox" id="polimeroFaros"> Polímero de Faros para ITV</label>
+    <label><input type="checkbox" id="llantasFrenos"> Pack quitar Llantas + Frenos + Descontaminante férrico</label>
+    <label><input type="checkbox" id="coatingLlantas"> Coating Llantas</label>
+    <label><input type="checkbox" id="peloDificil"> Pelo difícil</label>
+    <label><input type="checkbox" id="ceraExtra"> Cera extra</label>
+    <label><input type="checkbox" id="manchasExtremas"> Manchas extremas</label>
   </div>
 
-  <!-- NUEVA CAJITA PERSONALIZADA -->
   <label>¿Quieres añadir algo más?</label>
   <textarea id="comentarios" placeholder="Ej: Tengo manchas difíciles en el techo..."></textarea>
   
@@ -193,28 +167,34 @@ document.getElementById('detailingForm').addEventListener('submit', function(e){
     return;
   }
   
-  const limpieza = document.querySelector('input[name="limpieza"]:checked').value;
-  
+  const pack = document.querySelector('input[name="pack"]:checked').value;
+
   const extras = {
-    cera: document.getElementById('cera').checked,
-    manchasSillon: document.getElementById('manchasSillon').checked,
     polimeroFaros: document.getElementById('polimeroFaros').checked,
-    pelosPerro: document.getElementById('pelosPerro').checked,
-    llantasCoating: document.getElementById('llantasCoating').checked,
-    quitarLlantasFrenos: document.getElementById('quitarLlantasFrenos').checked
+    llantasFrenos: document.getElementById('llantasFrenos').checked,
+    coatingLlantas: document.getElementById('coatingLlantas').checked,
+    peloDificil: document.getElementById('peloDificil').checked,
+    ceraExtra: document.getElementById('ceraExtra').checked,
+    manchasExtremas: document.getElementById('manchasExtremas').checked
   };
-  
-  let mensaje = `🚗 Nuevo cliente Detailing:\n\n`;
+
+  let mensaje = `🚗 Nuevo cliente Vulkan:\n\n`;
   mensaje += `Nombre: ${nombre}\n`;
   mensaje += `Teléfono: ${telefono}\n`;
   mensaje += `Tipo de coche: ${tipoCoche}\n\n`;
-  mensaje += `Servicios seleccionados:\n`;
-  mensaje += `- ${limpieza === 'integral' ? 'Limpieza Integral' : 'Limpieza Integral sin sillones'}\n`;
-  
+  mensaje += `Pack seleccionado: ${pack === 'basico' ? 'Pack Básico Vulkan' : 'Pack Premium Vulkan'}\n`;
+
   for(const key in extras){
     if(extras[key]){
-      let label = key.replace(/([A-Z])/g,' $1').replace(/^./, str=>str.toUpperCase());
-      mensaje += `- ${label}\n`;
+      let labelMap = {
+        polimeroFaros: "Polímero de Faros",
+        llantasFrenos: "Pack Llantas + Frenos",
+        coatingLlantas: "Coating Llantas",
+        peloDificil: "Pelo difícil",
+        ceraExtra: "Cera extra",
+        manchasExtremas: "Manchas extremas"
+      };
+      mensaje += `- ${labelMap[key]}\n`;
     }
   }
 
@@ -223,7 +203,7 @@ document.getElementById('detailingForm').addEventListener('submit', function(e){
   }
   
   const mensajeURL = encodeURIComponent(mensaje);
-  const numeroWhatsApp = "34674845135";
+  const numeroWhatsApp = "34674845135"; // Cambia por tu número
   window.open(`https://wa.me/${numeroWhatsApp}?text=${mensajeURL}`, "_blank");
 });
 </script>
